@@ -53,6 +53,7 @@ main {
 
 section {
   padding: 56px 0;
+  scroll-margin-top: 72px;
 }
 
 section h2 {
@@ -313,6 +314,263 @@ main hr {
 main hr.is-focused {
   border-top-color: var(--miku-teal);
   box-shadow: 0 0 12px rgba(57, 197, 187, 0.55);
+}
+
+/* =========================================================
+   9. #dokum — CRUD Dokumentasi
+   ========================================================= */
+.dokum-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.dokum-header h2 {
+  margin-bottom: 0;
+}
+
+.btn-primary,
+.btn-ghost,
+.btn-danger {
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 9px 18px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition:
+    background-color var(--transition),
+    border-color var(--transition),
+    color var(--transition),
+    transform var(--transition);
+}
+
+.btn-primary {
+  border: 1.5px solid var(--miku-teal);
+  background-color: var(--miku-teal);
+  color: var(--text-on-accent);
+}
+
+.btn-primary:hover {
+  background-color: var(--miku-teal-hover);
+  border-color: var(--miku-teal-hover);
+  transform: translateY(-1px);
+}
+
+.btn-ghost {
+  border: 1.5px solid var(--border-subtle);
+  background-color: transparent;
+  color: var(--text-main);
+}
+
+.btn-ghost:hover {
+  border-color: var(--miku-teal);
+  color: var(--miku-teal);
+}
+
+.btn-danger {
+  border: 1.5px solid rgba(255, 92, 147, 0.45);
+  background-color: rgba(255, 92, 147, 0.1);
+  color: var(--miku-pink);
+}
+
+.btn-danger:hover {
+  background-color: var(--miku-pink);
+  border-color: var(--miku-pink);
+  color: var(--text-on-accent);
+}
+
+.btn-sm {
+  padding: 5px 12px;
+  font-size: 0.82rem;
+}
+
+.dokum-form {
+  margin-bottom: 28px;
+  padding: 24px;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-left: 4px solid var(--miku-teal);
+  border-radius: var(--radius-md);
+}
+
+.dokum-form h3 {
+  margin: 0 0 18px;
+  font-size: 1.15rem;
+  color: var(--miku-teal);
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 200px;
+  gap: 16px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.form-group label {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+.form-group input[type="text"],
+.form-group input[type="date"],
+.form-group input[type="url"],
+.form-group input[type="file"],
+.form-group textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-main);
+  color: var(--text-main);
+  font-family: inherit;
+  font-size: 0.95rem;
+  transition: border-color var(--transition);
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: var(--miku-teal);
+}
+
+.form-hint {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.dokum-preview-wrap {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 8px;
+}
+
+.dokum-preview-wrap img {
+  width: 120px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+}
+
+.form-error {
+  color: var(--miku-pink);
+  font-size: 0.88rem;
+  margin-bottom: 12px;
+}
+
+.form-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.dokum-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 20px;
+}
+
+.dokum-card {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  transition:
+    transform var(--transition),
+    border-color var(--transition),
+    background-color var(--transition);
+}
+
+.dokum-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--miku-teal);
+  background-color: var(--bg-surface-hover);
+}
+
+.dokum-card-img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  display: block;
+  background-color: var(--bg-main);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.dokum-card-placeholder {
+  width: 100%;
+  height: 180px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--bg-main), rgba(57, 197, 187, 0.1));
+  color: var(--text-muted);
+  font-size: 0.88rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.dokum-card-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 16px 18px;
+}
+
+.dokum-card-date {
+  font-size: 0.78rem;
+  color: var(--miku-teal);
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.dokum-card-title {
+  margin: 0 0 8px;
+  font-size: 1.1rem;
+  color: var(--text-main);
+}
+
+.dokum-card-desc {
+  margin: 0 0 16px;
+  font-size: 0.92rem;
+  color: var(--text-muted);
+  flex: 1;
+  white-space: pre-line;
+}
+
+.dokum-card-actions {
+  display: flex;
+  gap: 8px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.dokum-empty {
+  text-align: center;
+  padding: 36px 20px;
+  background-color: var(--bg-surface);
+  border: 1px dashed var(--border-subtle);
+  border-radius: var(--radius-md);
+  color: var(--text-muted);
+}
+
+@media (max-width: 600px) {
+  .form-row {
+    grid-template-columns: 1fr;
+  }
 }
 
 /* Hormati preferensi user yang sensitif animasi */

@@ -16,8 +16,9 @@
 		<h1>Van Der linde</h1>
 
 		<nav>
-			<a href="#about">About</a> 
-			<a href="#events">Event</a> 
+			<a href="#about">About</a>
+			<a href="#events">Event</a>
+			<a href="#dokum">Dokum</a>
 		</nav>
 	</header>
 
@@ -42,7 +43,7 @@
 
 			<p>
 				Sebuah komunitas dimana kita
-				membahas apa yang peru di bahas dan apa yang kita inginkan
+				membahas apa yang perlu di bahas dan apa yang kita inginkan
 			</p>
 
 			<p>
@@ -61,6 +62,57 @@
 				<p>-</p>
 				<p>-</p>
 			</article>
+		</section>
+		<hr>
+
+		<section id="dokum">
+			<div class="dokum-header">
+				<h2>Dokumentasi</h2>
+				<button type="button" id="btn-toggle-form" class="btn-primary">+ Tambah Dokum</button>
+			</div>
+
+			<form id="dokum-form" class="dokum-form" hidden>
+				<h3 id="form-title">Tambah Dokumentasi Baru</h3>
+				<input type="hidden" id="dokum-id">
+
+				<div class="form-row">
+					<div class="form-group">
+						<label for="dokum-judul">Judul</label>
+						<input type="text" id="dokum-judul" placeholder="Contoh: Nongkrong Malam Minggu" required>
+					</div>
+
+					<div class="form-group">
+						<label for="dokum-tanggal">Tanggal</label>
+						<input type="date" id="dokum-tanggal" required>
+					</div>
+				</div>
+
+				<div class="form-group">
+					<label for="dokum-foto">Foto / Gambar (Upload)</label>
+					<input type="file" id="dokum-foto" accept="image/*">
+					<small class="form-hint">Atau tempel URL gambar di bawah ini:</small>
+					<input type="text" id="dokum-foto-url" placeholder="https://contoh.com/foto.jpg atau img/foto.png">
+					<div id="dokum-preview-wrap" class="dokum-preview-wrap" hidden>
+						<img id="dokum-preview" alt="Preview foto">
+						<button type="button" id="btn-hapus-foto" class="btn-ghost btn-sm">Hapus Foto</button>
+					</div>
+				</div>
+
+				<div class="form-group">
+					<label for="dokum-deskripsi">Deskripsi / Caption</label>
+					<textarea id="dokum-deskripsi" rows="3" placeholder="Ceritakan momen singkatnya..." required></textarea>
+				</div>
+
+				<p id="dokum-error" class="form-error" hidden></p>
+
+				<div class="form-actions">
+					<button type="submit" id="btn-submit-dokum" class="btn-primary">Simpan Dokum</button>
+					<button type="button" id="btn-batal-dokum" class="btn-ghost">Batal</button>
+				</div>
+			</form>
+
+			<div id="dokum-list" class="dokum-grid"></div>
+			<p id="dokum-empty" class="dokum-empty" hidden>Belum ada dokumentasi. Klik <strong>+ Tambah Dokum</strong> untuk mulai menambahkan.</p>
 		</section>
 		<hr>
 
