@@ -9,10 +9,12 @@
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 	<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
 	<link rel="stylesheet" href="style.css">
 </head>
 
 <body>
+	<div class="bg-mesh" aria-hidden="true"></div>
 	<canvas id="bg-canvas" aria-hidden="true"></canvas>
 	<div class="bg-grid-overlay" aria-hidden="true"></div>
 
@@ -30,7 +32,7 @@
 			<nav id="nav-menu">
 				<a href="#about">About</a>
 				<a href="#events">Event</a>
-				<a href="#dokum">Dokum</a>
+				<a href="#dokum">Documentation</a>
 				<a href="#contact" class="btn-nav">Join Us</a>
 			</nav>
 		</div>
@@ -38,28 +40,51 @@
 
 	<main>
 		<section class="hero">
-			<div class="tech-tag">// WELCOME TO THE CIRCLE</div>
-			<h2>WELCOME SINNER</h2>
-			<p>
-				Tempat berkumpul, berbagi pengalaman, belajar, dan membangun relasi bersama.
+			<div class="tech-tag animate__animated animate__fadeInDown">// WELCOME TO THE CIRCLE</div>
+			<h2 class="animate__animated animate__fadeInUp">WELCOME SINNER</h2>
+			<p class="hero-typed animate__animated animate__fadeInUp animate__delay-1s">
+				Tempat <span id="typed-text"></span>
 			</p>
-			<a href="#contact" class="btn-primary-glow">Bergabung Sekarang <span>→</span></a>
+			<a href="#contact" class="btn-primary-glow animate__animated animate__zoomIn animate__delay-1s">
+				Bergabung Sekarang <span>→</span>
+			</a>
 		</section>
+
+		<div class="marquee-strip" aria-hidden="true">
+			<div class="marquee-track">
+				<span>VAN DER LINDE COMMUNITY</span>
+				<span>✦</span>
+				<span>BERKUMPUL & BERBAGI</span>
+				<span>✦</span>
+				<span>BELAJAR BERSAMA</span>
+				<span>✦</span>
+				<span>MEMBANGUN RELASI</span>
+				<span>✦</span>
+				<span>VAN DER LINDE COMMUNITY</span>
+				<span>✦</span>
+				<span>BERKUMPUL & BERBAGI</span>
+				<span>✦</span>
+				<span>BELAJAR BERSAMA</span>
+				<span>✦</span>
+				<span>MEMBANGUN RELASI</span>
+				<span>✦</span>
+			</div>
+		</div>
 
 		<hr class="section-divider">
 
 		<section id="about">
-			<div class="section-header">
+			<div class="section-header" data-animate="animate__fadeInLeft">
 				<span class="section-num">[01]</span>
 				<h2>Tentang Kami</h2>
 			</div>
 			<div class="about-grid">
-				<div class="about-card">
+				<div class="about-card" data-animate="animate__fadeInUp">
 					<p class="highlight-text">
 						Sebuah komunitas dimana kita membahas apa yang perlu dibahas dan apa yang kita inginkan.
 					</p>
 				</div>
-				<div class="about-card accent-card">
+				<div class="about-card accent-card" data-animate="animate__fadeInUp">
 					<div class="card-icon">✦</div>
 					<p>
 						Semua orang punya kaki untuk berdiri dan punya meja untuk berbicara di depan semua orang.
@@ -71,11 +96,11 @@
 		<hr class="section-divider">
 
 		<section id="events">
-			<div class="section-header">
+			<div class="section-header" data-animate="animate__fadeInLeft">
 				<span class="section-num">[02]</span>
 				<h2>Event Komunitas</h2>
 			</div>
-			<article class="event-card">
+			<article class="event-card" data-animate="animate__fadeInUp">
 				<div class="event-badge">UPCOMING EVENT</div>
 				<h3>Community Gathering</h3>
 				<div class="event-meta">
@@ -92,13 +117,13 @@
 		<hr class="section-divider">
 
 		<section id="dokum">
-			<div class="section-header">
+			<div class="section-header" data-animate="animate__fadeInLeft">
 				<span class="section-num">[03]</span>
 				<h2>Dokumentasi</h2>
 			</div>
 
 			<div class="dokum-grid">
-				<article class="dokum-card">
+				<article class="dokum-card" data-animate="animate__fadeInUp">
 					<div class="dokum-img-wrap">
 						<img class="dokum-card-img" src="img/miaww.png" alt="Kumpul Perdana Van Der Linde" loading="lazy">
 						<span class="dokum-status">● Berlangsung</span>
@@ -112,7 +137,7 @@
 					</div>
 				</article>
 
-				<article class="dokum-card">
+				<article class="dokum-card" data-animate="animate__fadeInUp">
 					<div class="dokum-img-wrap">
 						<img class="dokum-card-img" src="img/miaww.png" alt="Ngobar & Sharing Santai" loading="lazy">
 						<span class="dokum-status">● Berlangsung</span>
@@ -126,7 +151,7 @@
 					</div>
 				</article>
 
-				<article class="dokum-card">
+				<article class="dokum-card" data-animate="animate__fadeInUp">
 					<div class="dokum-img-wrap">
 						<img class="dokum-card-img" src="img/miaww.png" alt="Weekly Discord Hangout" loading="lazy">
 						<span class="dokum-status">● Berlangsung</span>
@@ -145,7 +170,7 @@
 		<hr class="section-divider">
 
 		<section id="contact">
-			<div class="contact-box">
+			<div class="contact-box" data-animate="animate__zoomIn">
 				<div class="section-header center">
 					<span class="section-num">[04]</span>
 					<h2>Come With Us Sinner</h2>
@@ -167,10 +192,11 @@
 	<footer>
 		<div class="footer-content">
 			<p>&copy; 2026 Van Der Linde — Community Hub. All rights reserved.</p>
-			<span class="tech-stamp">V2.1</span>
+			<span class="tech-stamp">V2.2</span>
 		</div>
 	</footer>
 
+	<script src="https://unpkg.com/typed.js@2.1.0/dist/typed.umd.js"></script>
 	<script src="script.js"></script>
 </body>
 

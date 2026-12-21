@@ -1,4 +1,4 @@
-/* Mobile Navigation Toggle */
+/* Mobile Navigation */
 const navToggle = document.getElementById("nav-toggle");
 const navMenu = document.getElementById("nav-menu");
 
@@ -16,30 +16,117 @@ if (navToggle && navMenu) {
   });
 }
 
-/* 3D Isometric Wireframe Background */
+/* Typed.js Hero Running Text */
+if (typeof Typed !== "undefined" && document.getElementById("typed-text")) {
+  new Typed("#typed-text", {
+    strings: [
+      "berkumpul dan berbagi pengalaman.",
+      "belajar bareng tanpa batas.",
+      "membangun relasi bersama.",
+      "bebas bersuara di satu meja."
+    ],
+    typeSpeed: 48,
+    backSpeed: 28,
+    backDelay: 1800,
+    loop: true
+  });
+}
+
+/* Animate.css Scroll Trigger */
+/* Fade In / Fade Out on Scroll */
+const animatedEls = document.querySelectorAll("[data-animate]");
+const animObserver = new IntersectionObserver(
+  (entries) => {
+    entries.forEach((entry) => {
+      entry.target.classList.toggle("is-visible", entry.isIntersecting);
+    });
+  },
+  {
+    threshold: 0.12,
+    rootMargin: "0px 0px -30px 0px"
+  }
+);
+
+animatedEls.forEach((el) => animObserver.observe(el));
+
+/* Multi-Shape 3D Wireframe Background (Cube, Pyramid, Octahedron, HexRing) */
 const canvas = document.getElementById("bg-canvas");
 const ctx = canvas.getContext("2d");
 
 let width = 0;
 let height = 0;
-let cubes = [];
+let shapes = [];
 
-class IsometricCube {
-  constructor(x, y, size, vx, vy) {
-    this.x = x;
-    this.y = y;
-    this.size = size;
-    this.angle = Math.random() * Math.PI;
-    this.rotSpeed = 0.003 + Math.random() * 0.004;
-    this.vx = vx;
-    this.vy = vy;
-    this.alpha = 0.14 + Math.random() * 0.22;
+const SHAPE_COLORS = [
+  "102, 211, 199",
+  "133, 224, 214",
+  "70, 143, 175",
+  "88, 178, 176"
+];
+
+const GEOMETRIES = {
+  cube: {
+    vertices: [
+      [-1, -1, -1], [1, -1, -1], [1, 1, -1], [-1, 1, -1],
+      [-1, -1, 1], [1, -1, 1], [1, 1, 1], [-1, 1, 1]
+    ],
+    edges: [
+      [0, 1], [1, 2], [2, 3], [3, 0],
+      [4, 5], [5, 6], [6, 7], [7, 4],
+      [0, 4], [1, 5], [2, 6], [3, 7]
+    ]
+  },
+  pyramid: {
+    vertices: [
+      [0, -1.3, 0], [-1, 0.9, -1], [1, 0.9, -1], [1, 0.9, 1], [-1, 0.9, 1]
+    ],
+    edges: [
+      [0, 1], [0, 2], [0, 3], [0, 4],
+      [1, 2], [2, 3], [3, 4], [4, 1]
+    ]
+  },
+  octahedron: {
+    vertices: [
+      [0, -1.35, 0], [1.1, 0, 0], [0, 0, 1.1],
+      [-1.1, 0, 0], [0, 0, -1.1], [0, 1.35, 0]
+    ],
+    edges: [
+      [0, 1], [0, 2], [0, 3], [0, 4],
+      [5, 1], [5, 2], [5, 3], [5, 4],
+      [1, 2], [2, 3], [3, 4], [4, 1]
+    ]
+  },
+  hexring: {
+    vertices: Array.from({ length: 6 }, (_, i) => {
+      const a = (i * Math.PI) / 3;
+      return [Math.cos(a) * 1.25, Math.sin(a) * 1.25, 0];
+    }),
+    edges: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 0]]
+  }
+};
+
+class WireframeShape {
+  constructor() {
+    const types = Object.keys(GEOMETRIES);
+    this.type = types[Math.floor(Math.random() * types.length)];
+    this.x = Math.random() * width;
+    this.y = Math.random() * height;
+    this.size = 24 + Math.random() * 38;
+    this.angleX = Math.random() * Math.PI * 2;
+    this.angleY = Math.random() * Math.PI * 2;
+    this.rotX = 0.002 + Math.random() * 0.004;
+    this.rotY = 0.003 + Math.random() * 0.005;
+    this.vx = (Math.random() - 0.5) * 0.35;
+    this.vy = (Math.random() - 0.5) * 0.35;
+    this.color = SHAPE_COLORS[Math.floor(Math.random() * SHAPE_COLORS.length)];
+    this.alpha = 0.16 + Math.random() * 0.22;
   }
 
   update() {
     this.x += this.vx;
     this.y += this.vy;
-    this.angle += this.rotSpeed;
+    this.angleX += this.rotX;
+    this.angleY += this.rotY;
 
     if (this.x < -100) this.x = width + 100;
     if (this.x > width + 100) this.x = -100;
@@ -48,34 +135,21 @@ class IsometricCube {
   }
 
   draw(context) {
-    context.save();
-    context.translate(this.x, this.y);
-    context.rotate(this.angle);
-    context.strokeStyle = `rgba(0, 230, 118, ${this.alpha})`;
-    context.lineWidth = 1;
+    const { vertices, edges } = GEOMETRIES[this.type];
+    const cosX = Math.cos(this.angleX);
+    const sinX = Math.sin(this.angleX);
+    const cosY = Math.cos(this.angleY);
+    const sinY = Math.sin(this.angleY);
 
-    const s = this.size;
-    const vertices = [
-      [-s, -s, -s], [s, -s, -s], [s, s, -s], [-s, s, -s],
-      [-s, -s, s], [s, -s, s], [s, s, s], [-s, s, s]
-    ];
-
-    const cos = Math.cos(this.angle * 0.5);
-    const sin = Math.sin(this.angle * 0.5);
-    const isoCos = Math.cos(Math.PI / 6);
-    const isoSin = Math.sin(Math.PI / 6);
-
-    const projected = vertices.map(([vx, vy, vz]) => {
-      const x1 = vx * cos - vz * sin;
-      const z1 = vx * sin + vz * cos;
-      return [(x1 - z1) * isoCos, vy + (x1 + z1) * isoSin];
+    const projected = vertices.map(([x, y, z]) => {
+      const y1 = y * cosX - z * sinX;
+      const z1 = y * sinX + z * cosX;
+      const x2 = x * cosY - z1 * sinY;
+      return [this.x + x2 * this.size, this.y + y1 * this.size];
     });
 
-    const edges = [
-      [0, 1], [1, 2], [2, 3], [3, 0],
-      [4, 5], [5, 6], [6, 7], [7, 4],
-      [0, 4], [1, 5], [2, 6], [3, 7]
-    ];
+    context.strokeStyle = `rgba(${this.color}, ${this.alpha})`;
+    context.lineWidth = 1.1;
 
     edges.forEach(([i, j]) => {
       context.beginPath();
@@ -83,40 +157,29 @@ class IsometricCube {
       context.lineTo(projected[j][0], projected[j][1]);
       context.stroke();
     });
-
-    context.restore();
   }
 }
 
 function initCanvas() {
   width = canvas.width = window.innerWidth;
   height = canvas.height = window.innerHeight;
-
-  const cubeCount = width < 768 ? 6 : 12;
-  cubes = Array.from({ length: cubeCount }, () =>
-    new IsometricCube(
-      Math.random() * width,
-      Math.random() * height,
-      26 + Math.random() * 40,
-      (Math.random() - 0.5) * 0.35,
-      (Math.random() - 0.5) * 0.35
-    )
-  );
+  const count = width < 768 ? 8 : 16;
+  shapes = Array.from({ length: count }, () => new WireframeShape());
 }
 
 function animateCanvas() {
   ctx.clearRect(0, 0, width, height);
 
-  ctx.fillStyle = "rgba(0, 230, 118, 0.1)";
-  for (let x = 0; x < width; x += 80) {
-    for (let y = 0; y < height; y += 80) {
-      if ((x + y) % 160 === 0) ctx.fillRect(x, y, 1.5, 1.5);
+  ctx.fillStyle = "rgba(0, 212, 220, 0.12)";
+  for (let x = 0; x < width; x += 84) {
+    for (let y = 0; y < height; y += 84) {
+      if ((x + y) % 168 === 0) ctx.fillRect(x, y, 1.5, 1.5);
     }
   }
 
-  for (const cube of cubes) {
-    cube.update();
-    cube.draw(ctx);
+  for (const shape of shapes) {
+    shape.update();
+    shape.draw(ctx);
   }
 
   requestAnimationFrame(animateCanvas);
