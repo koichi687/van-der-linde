@@ -4,144 +4,174 @@
 <head>
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<title>All heil king toriq</title>
+	<title>Van Der Linde — Community Hub</title>
 	<link rel="icon" type="image/png" href="img/miaww.png">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
 	<link rel="stylesheet" href="style.css">
-	<script src="script.js" defer></script>
 </head>
 
 <body>
+	<canvas id="bg-canvas" aria-hidden="true"></canvas>
+	<div class="bg-grid-overlay" aria-hidden="true"></div>
 
 	<header>
-		<h1>Van Der linde</h1>
-
-		<nav>
-			<a href="#about">About</a>
-			<a href="#events">Event</a>
-			<a href="#dokum">Dokum</a>
-		</nav>
+		<div class="header-container">
+			<div class="logo-area">
+				<h1>Van Der Linde</h1>
+				<span class="badge">COMMUNITY</span>
+			</div>
+			<button type="button" id="nav-toggle" class="nav-toggle" aria-label="Buka menu navigasi" aria-expanded="false">
+				<span></span>
+				<span></span>
+				<span></span>
+			</button>
+			<nav id="nav-menu">
+				<a href="#about">About</a>
+				<a href="#events">Event</a>
+				<a href="#dokum">Dokum</a>
+				<a href="#contact" class="btn-nav">Join Us</a>
+			</nav>
+		</div>
 	</header>
 
-
 	<main>
-
 		<section class="hero">
-			<h2>Welcome Sinner</h2>
-
+			<div class="tech-tag">// WELCOME TO THE CIRCLE</div>
+			<h2>WELCOME SINNER</h2>
 			<p>
-				Tempat berkumpul, berbagi pengalaman,
-				belajar, dan membangun relasi bersama.
+				Tempat berkumpul, berbagi pengalaman, belajar, dan membangun relasi bersama.
 			</p>
-
-			<a href="#contact">Bergabung Sekarang</a>
+			<a href="#contact" class="btn-primary-glow">Bergabung Sekarang <span>→</span></a>
 		</section>
 
-		<hr>
+		<hr class="section-divider">
 
 		<section id="about">
-			<h2>Tentang Kami</h2>
-
-			<p>
-				Sebuah komunitas dimana kita
-				membahas apa yang perlu di bahas dan apa yang kita inginkan
-			</p>
-
-			<p>
-				Semua orang punya kaki untuk beridiri dan
-				punya meja untuk berbicara di depan semua orang
-			</p>
+			<div class="section-header">
+				<span class="section-num">[01]</span>
+				<h2>Tentang Kami</h2>
+			</div>
+			<div class="about-grid">
+				<div class="about-card">
+					<p class="highlight-text">
+						Sebuah komunitas dimana kita membahas apa yang perlu dibahas dan apa yang kita inginkan.
+					</p>
+				</div>
+				<div class="about-card accent-card">
+					<div class="card-icon">✦</div>
+					<p>
+						Semua orang punya kaki untuk berdiri dan punya meja untuk berbicara di depan semua orang.
+					</p>
+				</div>
+			</div>
 		</section>
 
-		<hr>
+		<hr class="section-divider">
 
 		<section id="events">
-			<h2>Event Komunitas</h2>
-
-			<article>
+			<div class="section-header">
+				<span class="section-num">[02]</span>
+				<h2>Event Komunitas</h2>
+			</div>
+			<article class="event-card">
+				<div class="event-badge">UPCOMING EVENT</div>
 				<h3>Community Gathering</h3>
-				<p>-</p>
-				<p>-</p>
+				<div class="event-meta">
+					<span>📅 Rutin Bulanan</span>
+					<span>📍 Offline & Online</span>
+				</div>
+				<p class="event-desc">
+					Momen ngumpul bareng, brainstorming project, dan sharing santai antar anggota.
+				</p>
+				<span class="status-live">● Aktif</span>
 			</article>
 		</section>
-		<hr>
+
+		<hr class="section-divider">
 
 		<section id="dokum">
-			<div class="dokum-header">
+			<div class="section-header">
+				<span class="section-num">[03]</span>
 				<h2>Dokumentasi</h2>
-				<button type="button" id="btn-toggle-form" class="btn-primary">+ Tambah Dokum</button>
 			</div>
 
-			<form id="dokum-form" class="dokum-form" hidden>
-				<h3 id="form-title">Tambah Dokumentasi Baru</h3>
-				<input type="hidden" id="dokum-id">
-
-				<div class="form-row">
-					<div class="form-group">
-						<label for="dokum-judul">Judul</label>
-						<input type="text" id="dokum-judul" placeholder="Contoh: Nongkrong Malam Minggu" required>
+			<div class="dokum-grid">
+				<article class="dokum-card">
+					<div class="dokum-img-wrap">
+						<img class="dokum-card-img" src="img/miaww.png" alt="Kumpul Perdana Van Der Linde" loading="lazy">
+						<span class="dokum-status">● Berlangsung</span>
 					</div>
-
-					<div class="form-group">
-						<label for="dokum-tanggal">Tanggal</label>
-						<input type="date" id="dokum-tanggal" required>
+					<div class="dokum-card-body">
+						<span class="dokum-card-date">20 Des 2026</span>
+						<h3 class="dokum-card-title">Kumpul Perdana Van Der Linde</h3>
+						<p class="dokum-card-desc">
+							Sesi perkenalan anggota baru sekaligus diskusi rencana kegiatan komunitas bulan ini.
+						</p>
 					</div>
-				</div>
+				</article>
 
-				<div class="form-group">
-					<label for="dokum-foto">Foto / Gambar (Upload)</label>
-					<input type="file" id="dokum-foto" accept="image/*">
-					<small class="form-hint">Atau tempel URL gambar di bawah ini:</small>
-					<input type="text" id="dokum-foto-url" placeholder="https://contoh.com/foto.jpg atau img/foto.png">
-					<div id="dokum-preview-wrap" class="dokum-preview-wrap" hidden>
-						<img id="dokum-preview" alt="Preview foto">
-						<button type="button" id="btn-hapus-foto" class="btn-ghost btn-sm">Hapus Foto</button>
+				<article class="dokum-card">
+					<div class="dokum-img-wrap">
+						<img class="dokum-card-img" src="img/miaww.png" alt="Ngobar & Sharing Santai" loading="lazy">
+						<span class="dokum-status">● Berlangsung</span>
 					</div>
-				</div>
+					<div class="dokum-card-body">
+						<span class="dokum-card-date">21 Des 2026</span>
+						<h3 class="dokum-card-title">Ngobar & Sharing Santai</h3>
+						<p class="dokum-card-desc">
+							Kolaborasi pengerjaan project bareng dan tukar pengalaman lintas topik di voice channel.
+						</p>
+					</div>
+				</article>
 
-				<div class="form-group">
-					<label for="dokum-deskripsi">Deskripsi / Caption</label>
-					<textarea id="dokum-deskripsi" rows="3" placeholder="Ceritakan momen singkatnya..."
-						required></textarea>
-				</div>
-
-				<p id="dokum-error" class="form-error" hidden></p>
-
-				<div class="form-actions">
-					<button type="submit" id="btn-submit-dokum" class="btn-primary">Simpan Dokum</button>
-					<button type="button" id="btn-batal-dokum" class="btn-ghost">Batal</button>
-				</div>
-			</form>
-
-			<div id="dokum-list" class="dokum-grid"></div>
-			<p id="dokum-empty" class="dokum-empty" hidden>Belum ada dokumentasi. Klik <strong>+ Tambah Dokum</strong>
-				untuk mulai menambahkan.</p>
+				<article class="dokum-card">
+					<div class="dokum-img-wrap">
+						<img class="dokum-card-img" src="img/miaww.png" alt="Weekly Discord Hangout" loading="lazy">
+						<span class="dokum-status">● Berlangsung</span>
+					</div>
+					<div class="dokum-card-body">
+						<span class="dokum-card-date">22 Des 2026</span>
+						<h3 class="dokum-card-title">Weekly Discord Hangout</h3>
+						<p class="dokum-card-desc">
+							Nongkrong rutin akhir pekan untuk mempererat relasi dan bahas ide-ide baru.
+						</p>
+					</div>
+				</article>
+			</div>
 		</section>
-		<hr>
+
+		<hr class="section-divider">
 
 		<section id="contact">
-			<h2>Come with us sinner</h2>
-
-			<p>
-				bla bla bla bla bli bli blu blu blu
-			</p>
-
-			<ul>
-				<li>
-					<a href="https://discord.gg/teDzfvywF2" target="_blank">
-						Discord
-					</a>
-				</li>
-			</ul>
+			<div class="contact-box">
+				<div class="section-header center">
+					<span class="section-num">[04]</span>
+					<h2>Come With Us Sinner</h2>
+				</div>
+				<p>
+					Jangan hanya jadi penonton. Mari bergabung, belajar bersama, dan menjadi bagian dari keluarga Van Der Linde.
+				</p>
+				<ul class="social-links">
+					<li>
+						<a href="https://discord.gg/teDzfvywF2" target="_blank" rel="noopener noreferrer" class="btn-discord">
+							<span>👾</span> Discord Community
+						</a>
+					</li>
+				</ul>
+			</div>
 		</section>
-
 	</main>
 
-	<hr>
-
 	<footer>
-		<p>&copy; 2026 Community Hub. All rights reserved.</p>
+		<div class="footer-content">
+			<p>&copy; 2026 Van Der Linde — Community Hub. All rights reserved.</p>
+			<span class="tech-stamp">V2.1</span>
+		</div>
 	</footer>
 
+	<script src="script.js"></script>
 </body>
 
 </html>
